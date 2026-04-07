@@ -1,0 +1,926 @@
+Réservation de matériel :root { --c-bg:#0E0C0A; --c-surface:#1A1714; --c-text:#E8E1D9; --c-muted:#A89F96; --c-border:#3A342E; --c-accent:#8B1E1E; --c-accent-light:#2A1414; --radius:6px; --radius-sm:4px; } *{box-sizing:border-box;margin:0;padding:0} body{ font-family:'Cormorant', serif; background:var(--c-bg); color:var(--c-text); min-height:100vh; letter-spacing:0.02em; background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size:3px 3px; } /* HEADER */ .top-bar{ background:linear-gradient(90deg,#1A1714,#2A1F1F); padding:18px; border-bottom:1px solid var(--c-border); } .top-bar h1{ font-family:'UnifrakturCook',cursive; font-size:28px; letter-spacing:1px; } /* NAV */ .nav{ display:flex; border-bottom:1px solid var(--c-border); } .nav button{ flex:1; background:none; border:none; padding:14px; color:var(--c-muted); cursor:pointer; } .nav button.active{ color:var(--c-text); border-bottom:2px solid var(--c-accent); } /* MAIN */ .main{ max-width:900px; margin:auto; padding:30px; } .section-title{ font-family:'UnifrakturCook',cursive; font-size:22px; margin-bottom:20px; } /* CARD */ .card{ background:linear-gradient(145deg,#1A1714,#14110F); border:1px solid var(--c-border); border-radius:var(--radius); padding:24px; box-shadow:0 4px 20px rgba(0,0,0,0.6); } /* INPUTS */ input,select,textarea{ width:100%; padding:10px; background:#14110F; border:1px solid var(--c-border); color:var(--c-text); border-radius:var(--radius-sm); } input:focus,select:focus,textarea:focus{ border-color:var(--c-accent); outline:none; } /* BUTTON */ .btn{ padding:10px 20px; border-radius:var(--radius-sm); border:1px solid var(--c-border); background:var(--c-surface); color:var(--c-text); cursor:pointer; } .btn-primary{ background:linear-gradient(145deg,#8B1E1E,#5E1414); border:1px solid #A33; text-transform:uppercase; letter-spacing:0.08em; } .btn-primary:hover{ background:#A32626; } .field{margin-bottom:15px} label{ font-size:12px; 
+
+/* ALERTS */
+.alert{padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:16px;border:1px solid}
+.alert-error  {background:var(--c-danger-light);color:var(--c-danger);border-color:#E5B8B8}
+.alert-info   {background:var(--c-blue-light);color:var(--c-blue);border-color:#C5D5E8}
+.alert-success{background:var(--c-accent-light);color:var(--c-accent);border-color:#B8D4BC}
+.alert-warn   {background:var(--c-warn-light);color:var(--c-warn);border-color:#E8C97A}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.config-banner{background:var(--c-warn-light);border:1px solid #E8C97A;border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--c-warn);display:none}
+.config-banner.show{display:block}
+.config-banner code{background:rgba(122,85,0,.1);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:12px}
+.field-error{font-size:12px;color:var(--c-danger);margin-top:4px;min-height:16px}
+input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !important}
+
+/* CALENDAR */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-month-title{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day-name{text-align:center;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--c-muted);padding:6px 2px}
+.cal-cell{min-height:72px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px;background:var(--c-surface);font-size:11px;overflow:hidden}
+.cal-cell.other-month{background:transparent;border-color:transparent;opacity:.45}
+.cal-cell.today{border-color:var(--c-accent)}
+.cal-cell.today .cal-date{color:var(--c-accent);font-weight:600}
+.cal-date{font-size:12px;font-weight:500;color:var(--c-muted);margin-bottom:3px}
+.resa-pill{border-radius:3px;padding:1px 5px;margin-bottom:2px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--c-muted)}
+.legend-dot{width:10px;height:10px;border-radius:2px}
+
+/* ADMIN */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-card .stat-val{font-family:'DM Serif Display',serif;font-size:30px;color:var(--c-accent)}
+.stat-card .stat-label{font-size:12px;color:var(--c-muted);margin-top:2px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{text-align:left;padding:10px 12px;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted);border-bottom:1px solid var(--c-border)}
+.admin-table td{padding:10px 12px;border-bottom:1px solid var(--c-border);vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:var(--c-bg)}
+/* Grouping rows belonging to same fiche */
+.admin-table tr.fiche-first td{border-top:2px solid var(--c-border)}
+.admin-table tr.fiche-row td:first-child{border-left:3px solid transparent}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.status-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.status-attente{background:var(--c-warn-light);color:var(--c-warn)}
+.status-annulee{background:var(--c-danger-light);color:var(--c-danger)}
+.no-data{text-align:center;padding:48px 20px;color:var(--c-muted);font-size:14px}
+.admin-tabs{display:flex;gap:4px;margin-bottom:20px}
+.admin-tab{padding:7px 16px;border-radius:var(--radius-sm);border:1px solid var(--c-border);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;background:var(--c-surface);color:var(--c-muted);transition:all .15s}
+.admin-tab.active{background:var(--c-text);color:#fff;border-color:var(--c-text)}
+.admin-panel{display:none} .admin-panel.active{display:block}
+.fiche-ref{font-family:monospace;font-size:11px;color:var(--c-muted);background:var(--c-bg);padding:2px 6px;border-radius:3px;border:1px solid var(--c-border)}
+
+/* MODALS */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,23,20,.5);z-index:200;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--c-surface);border-radius:var(--radius);padding:28px;max-width:500px;width:92%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin-bottom:12px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.login-modal{max-width:360px}
+.login-icon{width:44px;height:44px;border-radius:50%;background:var(--c-bg);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.login-error{display:none;font-size:13px;color:var(--c-danger);margin-top:8px;padding:8px 12px;background:var(--c-danger-light);border-radius:var(--radius-sm);border:1px solid #E5B8B8}
+.login-error.show{display:block}
+
+@media(max-width:650px){
+  .row{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .main{padding:20px 14px}
+  .top-bar{padding:14px 16px}
+  .top-bar h1{font-size:17px}
+  .subtitle{display:none}
+  .nav{padding:0 8px}
+  .ligne-materiel{grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:8px}
+  .ligne-materiel select{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-left">
+    <h1>Réservation de matériel</h1>
+    <span class="subtitle">Gestion des emprunts</span>
+  </div>
+  <div class="top-bar-right">
+    <div class="admin-badge" id="admin-badge">
+      <div class="dot"></div>Administrateur
+      <button class="btn-logout" onclick="deconnecter()">Déconnexion</button>
+    </div>
+    <button class="btn-login" id="btn-login-top" onclick="ouvrirLogin()">Connexion admin</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="active" id="tab-btn-reservation" onclick="showTab('reservation',this)">Réservation</button>
+  <button id="tab-btn-calendrier" onclick="showTab('calendrier',this)">Calendrier</button>
+  <button id="tab-btn-admin" onclick="showTab('admin',this)">Administration</button>
+</nav>
+
+<div class="main">
+  <div class="config-banner" id="config-banner">
+    <strong>Configuration requise :</strong> Remplacez <code>VOTRE_URL_APPS_SCRIPT</code> par l'URL de votre déploiement Google Apps Script.
+  </div>
+
+  <!-- RÉSERVATION -->
+  <div id="tab-reservation" class="panel active">
+    <p class="section-title">Nouvelle demande d'emprunt</p>
+    <div id="msg-zone"></div>
+
+    <div class="rule-box">
+      <h3>Règlement d'utilisation — à lire avant de réserver</h3>
+      <ol>
+        <li>Tout emprunteur est personnellement responsable du matériel ou local mis à sa disposition.</li>
+        <li>Le matériel doit être restitué propre, en bon état, à la date et à l'heure prévues.</li>
+        <li>Toute dégradation ou panne doit être signalée immédiatement au responsable.</li>
+        <li>L'utilisation est strictement limitée à l'usage déclaré lors de la réservation.</li>
+        <li>Il est interdit de sous-louer ou de prêter le matériel à des tiers non autorisés.</li>
+        <li>En cas de retard non signalé, la réservation peut être annulée et des pénalités appliquées.</li>
+        <li>Le non-respect de ce règlement entraîne la suspension temporaire ou définitive du droit d'emprunt.</li>
+        <li>Toute utilisation frauduleuse ou abusive sera signalée à la hiérarchie.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <!-- Identité -->
+      <div class="row">
+        <div class="field"><label>Prénom *</label><input type="text" id="f-prenom" placeholder="Marie" autocomplete="given-name"></div>
+        <div class="field"><label>Nom *</label><input type="text" id="f-nom" placeholder="Dupont" autocomplete="family-name"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" id="f-email" placeholder="marie.dupont@exemple.fr" autocomplete="email" oninput="validerEmail()">
+          <div class="field-error" id="err-email"></div>
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" id="f-tel" placeholder="06 00 00 00 00" autocomplete="tel" oninput="validerTel()">
+          <div class="field-error" id="err-tel"></div>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="row" style="margin-bottom:20px">
+        <div class="field"><label>Date et heure de début *</label><input type="datetime-local" id="f-debut" onchange="onDatesChange()"></div>
+        <div class="field"><label>Date et heure de fin *</label><input type="datetime-local" id="f-fin" onchange="onDatesChange()"></div>
+      </div>
+
+      <!-- Lignes de matériel -->
+      <div class="materiels-section">
+        <div class="materiels-header">
+          <label>Matériels à emprunter *</label>
+        </div>
+        <div id="lignes-container"></div>
+        <button class="btn-add-ligne" id="btn-ajouter-ligne" onclick="ajouterLigne()" type="button">
+          <span class="plus">+</span> Ajouter un matériel
+        </button>
+      </div>
+
+      <div class="field"><label>Motif / Projet *</label><textarea id="f-motif" rows="3" placeholder="Décrivez brièvement l'usage prévu…"></textarea></div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="f-reglement">
+        <label for="f-reglement">J'ai lu et j'accepte le règlement d'utilisation ci-dessus. Je m'engage à respecter l'ensemble des conditions et à restituer le matériel en bon état.</label>
+      </div>
+      <button class="btn btn-primary" id="btn-submit" onclick="soumettre()">Envoyer la demande de réservation →</button>
+    </div>
+  </div>
+
+  <!-- CALENDRIER -->
+  <div id="tab-calendrier" class="panel">
+    <p class="section-title">Calendrier des réservations</p>
+    <div class="legend" id="legend"></div>
+    <div class="card">
+      <div class="cal-header">
+        <button class="btn btn-sm" onclick="calNav(-1)">← Précédent</button>
+        <span class="cal-month-title" id="cal-title"></span>
+        <button class="btn btn-sm" onclick="calNav(1)">Suivant →</button>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-day-name">Lun</div><div class="cal-day-name">Mar</div>
+        <div class="cal-day-name">Mer</div><div class="cal-day-name">Jeu</div>
+        <div class="cal-day-name">Ven</div><div class="cal-day-name">Sam</div>
+        <div class="cal-day-name">Dim</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="tab-admin" class="panel">
+    <p class="section-title">Tableau de bord administrateur</p>
+    <div class="stat-row" id="stats"></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdminTab('fiches',this)">Fiches</button>
+      <button class="admin-tab" onclick="showAdminTab('utilisateurs',this)">Utilisateurs</button>
+      <button class="admin-tab" onclick="showAdminTab('materiels',this)">Matériels</button>
+    </div>
+    <div id="admin-fiches" class="admin-panel active">
+      <div class="alert alert-info" style="margin-bottom:16px">Chaque fiche regroupe tous les matériels d'une même demande. Les données personnelles sont visibles uniquement ici.</div>
+      <div class="card" style="padding:0;overflow:hidden"><div id="admin-fiches-content"></div></div>
+    </div>
+    <div id="admin-utilisateurs" class="admin-panel">
+      <div class="card" style="padding:0;overflow:hidden"><div id="admin-users-content"></div></div>
+    </div>
+    <div id="admin-materiels" class="admin-panel">
+      <div class="card" style="padding:0;overflow:hidden"><div id="admin-mat-content"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal login -->
+<div id="modal-login" class="modal-bg">
+  <div class="modal login-modal">
+    <div class="login-icon">🔒</div>
+    <h2>Espace administrateur</h2>
+    <p style="font-size:13px;color:var(--c-muted);margin-bottom:22px">Entrez le mot de passe pour accéder au panneau d'administration.</p>
+    <div class="field">
+      <label>Mot de passe</label>
+      <input type="password" id="login-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')tenterConnexion()">
+      <div class="login-error" id="login-error">Mot de passe incorrect. Veuillez réessayer.</div>
+    </div>
+    <div class="modal-actions" style="margin-top:6px">
+      <button class="btn btn-primary" style="margin-top:0" id="btn-login-submit" onclick="tenterConnexion()">Se connecter</button>
+      <button class="btn" onclick="fermerLogin()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  ⚙️  CONFIGURATION
+// ============================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cEUOu0xd9ftUVeG1StNfX4G4pk4sVAT2FeUQkzrXGC-udXrJXb62_WfXsDqm27V9YA/exec";
+
+const COULEURS = [
+  {bg:"#C5D9C9",text:"#2D5A3D"},{bg:"#BDD4E8",text:"#1A3A5C"},
+  {bg:"#F5D9A8",text:"#7A5500"},{bg:"#F0C8C8",text:"#8B2020"},
+  {bg:"#D5CBE8",text:"#3D2A6B"},{bg:"#C8E8E0",text:"#1A5C4A"},
+  {bg:"#E8D5C5",text:"#6B3D1A"},
+];
+
+let materiels    = [];
+let reservations = []; // toutes les lignes (1 ligne = 1 matériel d'une fiche)
+let isAdmin      = false;
+let calYear, calMonth;
+let ligneCount   = 0;   // compteur pour IDs uniques des lignes du formulaire
+
+// ============================================================
+//  API
+// ============================================================
+async function api(action, data={}) {
+  if (APPS_SCRIPT_URL==="VOTRE_URL_APPS_SCRIPT") throw new Error("URL Apps Script non configurée.");
+  const res  = await fetch(APPS_SCRIPT_URL+"?action="+action,{method:"POST",body:JSON.stringify({action,...data})});
+  const json = await res.json();
+  if (json.error) throw new Error(json.error);
+  return json;
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+async function init() {
+  if (APPS_SCRIPT_URL==="VOTRE_URL_APPS_SCRIPT") {
+    document.getElementById('config-banner').classList.add('show');
+    useFallback(); return;
+  }
+  try {
+    materiels    = await api("getMateriels");
+    reservations = await api("getReservations");
+  } catch(e) {
+    document.getElementById('msg-zone').innerHTML =
+      `<div class="alert alert-warn">Impossible de joindre le serveur : ${e.message}. Mode hors-ligne activé.</div>`;
+    useFallback();
+  }
+  initDates();
+  ajouterLigne(); // première ligne par défaut
+}
+
+function useFallback() {
+  try { reservations = JSON.parse(localStorage.getItem('resa_materiel')||'[]'); } catch(e){reservations=[];}
+  materiels = [
+    {id:"1",nom:"Salle de réunion A",  quantite:"1"},
+    {id:"2",nom:"Salle de réunion B",  quantite:"1"},
+    {id:"3",nom:"Vidéoprojecteur",     quantite:"3"},
+    {id:"4",nom:"Appareil photo reflex",quantite:"2"},
+    {id:"5",nom:"Sono portable",       quantite:"2"},
+    {id:"6",nom:"Véhicule utilitaire", quantite:"1"},
+    {id:"7",nom:"Ordinateur portable", quantite:"5"},
+  ];
+  initDates();
+  ajouterLigne();
+}
+
+function initDates() {
+  const now = new Date();
+  const pad = n=>String(n).padStart(2,'0');
+  const base=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
+  document.getElementById('f-debut').value=base;
+  const fin=new Date(now.getTime()+3600000);
+  document.getElementById('f-fin').value=`${fin.getFullYear()}-${pad(fin.getMonth()+1)}-${pad(fin.getDate())}T${pad(fin.getHours())}:00`;
+}
+
+// ============================================================
+//  GESTION DES LIGNES DE MATÉRIEL
+// ============================================================
+
+// Retourne les IDs de matériels déjà sélectionnés dans toutes les lignes,
+// en excluant optionnellement la ligne passée en paramètre.
+function getMaterielsDejaChoisis(excludeId) {
+  const cont = document.getElementById('lignes-container');
+  const ids  = [];
+  Array.from(cont.children).forEach(ligne => {
+    const idLigne = parseInt(ligne.id.replace('ligne-',''));
+    if (idLigne === excludeId) return;
+    const sel = ligne.querySelector('select');
+    if (sel && sel.value) ids.push(sel.value);
+  });
+  return ids;
+}
+
+// Reconstruit les options d'un select en grisant celles déjà prises,
+// en conservant la valeur actuellement sélectionnée dans ce select.
+function mettreAJourOptionsSelect(sel, excludeId) {
+  const dejaChoisis = getMaterielsDejaChoisis(excludeId);
+  const valeurActuelle = sel.value;
+  let opts = '<option value="">— Sélectionner —</option>';
+  materiels.forEach(m => {
+    const pris = dejaChoisis.includes(String(m.id));
+    opts += `<option value="${m.id}"
+      data-nom="${m.nom}"
+      data-stock="${parseInt(m.quantite)||1}"
+      ${pris ? 'disabled style="color:#B4B2A9"' : ''}
+      ${String(m.id)===valeurActuelle ? 'selected' : ''}
+    >${m.nom}${pris ? ' (déjà ajouté)' : ''}</option>`;
+  });
+  sel.innerHTML = opts;
+}
+
+// Met à jour les options de TOUS les selects du formulaire.
+function rafraichirTousLesSelects() {
+  const cont = document.getElementById('lignes-container');
+  Array.from(cont.children).forEach(ligne => {
+    const idLigne = parseInt(ligne.id.replace('ligne-',''));
+    const sel     = ligne.querySelector('select');
+    if (sel) mettreAJourOptionsSelect(sel, idLigne);
+  });
+}
+
+function ajouterLigne() {
+  // Vérifier qu'il reste des matériels disponibles
+  const dejaChoisis = getMaterielsDejaChoisis(null);
+  const restants    = materiels.filter(m => !dejaChoisis.includes(String(m.id)));
+  if (restants.length === 0) return; // plus rien à ajouter
+
+  const id   = ++ligneCount;
+  const cont = document.getElementById('lignes-container');
+  const div  = document.createElement('div');
+  div.className = 'ligne-materiel';
+  div.id        = 'ligne-'+id;
+
+  // Construire les options en excluant les matériels déjà choisis
+  let opts = '<option value="">— Sélectionner —</option>';
+  materiels.forEach(m => {
+    const pris = dejaChoisis.includes(String(m.id));
+    opts += `<option value="${m.id}"
+      data-nom="${m.nom}"
+      data-stock="${parseInt(m.quantite)||1}"
+      ${pris ? 'disabled style="color:#B4B2A9"' : ''}
+    >${m.nom}${pris ? ' (déjà ajouté)' : ''}</option>`;
+  });
+
+  div.innerHTML = `
+    <select onchange="onLigneMaterielChange(${id})">${opts}</select>
+    <div class="qte-wrap" id="qte-wrap-${id}" style="display:none">
+      <button class="qte-btn" id="qte-minus-${id}" onclick="changeLigneQte(${id},-1)" type="button">−</button>
+      <input type="number" id="qte-${id}" value="1" min="1" max="1" oninput="onLigneQteInput(${id})">
+      <button class="qte-btn" id="qte-plus-${id}"  onclick="changeLigneQte(${id},+1)" type="button">+</button>
+    </div>
+    <div class="stock-chip loading" id="stock-chip-${id}" style="display:none">—</div>
+    <button class="btn-remove-ligne" onclick="supprimerLigne(${id})" type="button" title="Supprimer cette ligne">×</button>
+  `;
+  cont.appendChild(div);
+
+  // Masquer "Ajouter" si plus aucun matériel disponible
+  majBoutonAjouter();
+}
+
+function supprimerLigne(id) {
+  const cont = document.getElementById('lignes-container');
+  if (cont.children.length <= 1) return;
+  const el = document.getElementById('ligne-'+id);
+  if (el) el.remove();
+  // Libérer le matériel supprimé dans tous les autres selects
+  rafraichirTousLesSelects();
+  majBoutonAjouter();
+}
+
+// Affiche/masque le bouton "+ Ajouter" selon s'il reste des matériels libres.
+function majBoutonAjouter() {
+  const dejaChoisis = getMaterielsDejaChoisis(null);
+  const restants    = materiels.filter(m => !dejaChoisis.includes(String(m.id)));
+  const btn = document.getElementById('btn-ajouter-ligne');
+  if (btn) btn.style.display = restants.length === 0 ? 'none' : 'flex';
+}
+
+async function onLigneMaterielChange(id) {
+  const sel   = document.querySelector(`#ligne-${id} select`);
+  const opt   = sel.options[sel.selectedIndex];
+  const matId = sel.value;
+  const wrap  = document.getElementById('qte-wrap-'+id);
+  const chip  = document.getElementById('stock-chip-'+id);
+
+  // Mettre à jour tous les autres selects pour refléter le nouveau choix
+  rafraichirTousLesSelects();
+  majBoutonAjouter();
+
+  if (!matId) {
+    wrap.style.display = 'none'; chip.style.display = 'none'; return;
+  }
+
+  wrap.style.display = 'flex';
+  chip.style.display = 'inline-block';
+  chip.className     = 'stock-chip loading';
+  chip.textContent   = '…';
+
+  const stockTotal = parseInt(opt.dataset.stock) || 1;
+  document.getElementById('qte-'+id).max   = stockTotal;
+  document.getElementById('qte-'+id).value = 1;
+
+  await rafraichirStockLigne(id, matId, stockTotal);
+}
+
+async function rafraichirStockLigne(id, matId, stockTotal) {
+  const debut = document.getElementById('f-debut').value;
+  const fin   = document.getElementById('f-fin').value;
+  const chip  = document.getElementById('stock-chip-'+id);
+  if (!chip) return;
+
+  let dispo = stockTotal;
+  if (debut && fin && debut < fin) {
+    try {
+      if (APPS_SCRIPT_URL !== "VOTRE_URL_APPS_SCRIPT") {
+        const d = await api("getDisponibilite", {debut, fin});
+        dispo = Math.max(0, stockTotal - (d[String(matId)] || 0));
+      } else {
+        const reservees = reservations
+          .filter(r => String(r.materiel_id)===String(matId) && debut < r.fin && fin > r.debut)
+          .reduce((s,r) => s+(parseInt(r.quantite_empruntee)||1), 0);
+        dispo = Math.max(0, stockTotal - reservees);
+      }
+    } catch(e) { dispo = stockTotal; }
+  }
+
+  chip.textContent = `Dispo : ${dispo} / ${stockTotal}`;
+  chip.className   = 'stock-chip ' + (dispo===0 ? 'stock-none' : dispo<=Math.ceil(stockTotal/3) ? 'stock-warn' : 'stock-ok');
+
+  const qteEl = document.getElementById('qte-'+id);
+  qteEl.max = dispo;
+  if (parseInt(qteEl.value) > dispo) qteEl.value = Math.max(1, dispo);
+  majBoutonsLigne(id, dispo);
+}
+
+function changeLigneQte(id, delta) {
+  const el  = document.getElementById('qte-'+id);
+  const max = parseInt(el.max) || 1;
+  el.value  = Math.max(1, Math.min(max, (parseInt(el.value)||1) + delta));
+  majBoutonsLigne(id, max);
+}
+function onLigneQteInput(id) {
+  const el  = document.getElementById('qte-'+id);
+  const max = parseInt(el.max) || 1;
+  el.value  = Math.max(1, Math.min(max, parseInt(el.value)||1));
+  majBoutonsLigne(id, max);
+}
+function majBoutonsLigne(id, dispo) {
+  const val = parseInt(document.getElementById('qte-'+id)?.value) || 1;
+  const m   = document.getElementById('qte-minus-'+id);
+  const p   = document.getElementById('qte-plus-'+id);
+  if (m) m.disabled = val <= 1;
+  if (p) p.disabled = val >= dispo || dispo === 0;
+}
+
+async function onDatesChange() {
+  // Rafraîchir le stock de toutes les lignes actives
+  const cont  = document.getElementById('lignes-container');
+  const lignes = Array.from(cont.children);
+  for (const ligne of lignes) {
+    const idLigne = parseInt(ligne.id.replace('ligne-',''));
+    const sel     = ligne.querySelector('select');
+    if (sel && sel.value) {
+      const stock = parseInt(sel.options[sel.selectedIndex].dataset.stock) || 1;
+      await rafraichirStockLigne(idLigne, sel.value, stock);
+    }
+  }
+}
+
+// Récupère les lignes saisies dans le formulaire
+function getLignesSaisies() {
+  const cont  = document.getElementById('lignes-container');
+  const result = [];
+  Array.from(cont.children).forEach(ligne => {
+    const idLigne = parseInt(ligne.id.replace('ligne-',''));
+    const sel     = ligne.querySelector('select');
+    const qteEl   = document.getElementById('qte-'+idLigne);
+    if (sel && sel.value) {
+      result.push({
+        materiel_id:        sel.value,
+        materiel_nom:       sel.options[sel.selectedIndex].dataset.nom || '',
+        quantite_empruntee: parseInt(qteEl?.value) || 1,
+        _stock:             parseInt(sel.options[sel.selectedIndex].dataset.stock) || 1,
+        _dispo:             parseInt(qteEl?.max) || 1,
+      });
+    }
+  });
+  return result;
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showTab(t, btn) {
+  if (t==='admin' && !isAdmin) { ouvrirLogin(); return; }
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  btn.classList.add('active');
+  if (t==='calendrier') renderCal();
+  if (t==='admin') renderAdmin();
+}
+function showAdminTab(t, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('admin-'+t).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+//  AUTH
+// ============================================================
+function ouvrirLogin() {
+  document.getElementById('login-pwd').value='';
+  document.getElementById('login-error').classList.remove('show');
+  document.getElementById('modal-login').classList.add('open');
+  setTimeout(()=>document.getElementById('login-pwd').focus(),120);
+}
+function fermerLogin() { document.getElementById('modal-login').classList.remove('open'); }
+
+async function tenterConnexion() {
+  const pwd = document.getElementById('login-pwd').value;
+  const btn = document.getElementById('btn-login-submit');
+  btn.innerHTML='<span class="spinner"></span>Connexion…'; btn.disabled=true;
+  try {
+    const ok = APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT"
+      ? (await api("adminLogin",{password:pwd})).success
+      : pwd==="HHHH";
+    if (ok) {
+      isAdmin=true; fermerLogin();
+      document.getElementById('admin-badge').classList.add('visible');
+      document.getElementById('btn-login-top').style.display='none';
+      document.getElementById('tab-btn-admin').classList.add('visible');
+    } else {
+      document.getElementById('login-error').classList.add('show');
+      document.getElementById('login-pwd').value=''; document.getElementById('login-pwd').focus();
+    }
+  } catch(e) {
+    document.getElementById('login-error').textContent='Erreur : '+e.message;
+    document.getElementById('login-error').classList.add('show');
+  }
+  btn.innerHTML='Se connecter'; btn.disabled=false;
+}
+function deconnecter() {
+  isAdmin=false;
+  document.getElementById('admin-badge').classList.remove('visible');
+  document.getElementById('btn-login-top').style.display='inline-block';
+  document.getElementById('tab-btn-admin').classList.remove('visible');
+  if (document.getElementById('tab-admin').classList.contains('active'))
+    showTab('reservation',document.getElementById('tab-btn-reservation'));
+}
+
+// ============================================================
+//  UTILITAIRES
+// ============================================================
+function getColor(matId) {
+  const idx=materiels.findIndex(m=>String(m.id)===String(matId));
+  return COULEURS[idx>=0?idx%COULEURS.length:0];
+}
+function getColorByNom(nom) {
+  const idx=materiels.findIndex(m=>m.nom===nom);
+  return COULEURS[idx>=0?idx%COULEURS.length:0];
+}
+function df(d){
+  return new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// ============================================================
+//  VALIDATION EMAIL / TÉLÉPHONE
+// ============================================================
+function validerEmail() {
+  const el  = document.getElementById('f-email');
+  const err = document.getElementById('err-email');
+  const val = el.value.trim();
+  if (!val) { el.classList.remove('invalid'); err.textContent=''; return true; }
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+  el.classList.toggle('invalid', !ok);
+  err.textContent = ok ? '' : 'Adresse email invalide (ex : nom@domaine.fr)';
+  return ok;
+}
+function validerTel() {
+  const el  = document.getElementById('f-tel');
+  const err = document.getElementById('err-tel');
+  const val = el.value.trim();
+  if (!val) { el.classList.remove('invalid'); err.textContent=''; return true; } // facultatif
+  // Accepte formats : 06 12 34 56 78 / 0612345678 / +33612345678 / +33 6 12 34 56 78
+  const ok = /^[\+]?[\d][\d\s\-\.]{6,18}[\d]$/.test(val.replace(/\s+/g,' ').trim());
+  el.classList.toggle('invalid', !ok);
+  err.textContent = ok ? '' : 'Numéro de téléphone invalide';
+  return ok;
+}
+
+// ============================================================
+//  SOUMISSION
+// ============================================================
+async function soumettre() {
+  const debut  = document.getElementById('f-debut').value;
+  const fin    = document.getElementById('f-fin').value;
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const nom    = document.getElementById('f-nom').value.trim();
+  const email  = document.getElementById('f-email').value.trim();
+  const tel    = document.getElementById('f-tel').value.trim();
+  const motif  = document.getElementById('f-motif').value.trim();
+  const regl   = document.getElementById('f-reglement').checked;
+  const z      = document.getElementById('msg-zone');
+  const lignes = getLignesSaisies();
+
+  if (!debut||!fin||!prenom||!nom||!email||!motif) {
+    z.innerHTML='<div class="alert alert-error">Veuillez remplir tous les champs obligatoires (*).</div>'; return;
+  }
+  if (!validerEmail()) {
+    z.innerHTML='<div class="alert alert-error">L\'adresse email saisie n\'est pas valide.</div>';
+    document.getElementById('f-email').focus(); return;
+  }
+  if (document.getElementById('f-tel').value.trim() && !validerTel()) {
+    z.innerHTML='<div class="alert alert-error">Le numéro de téléphone saisi n\'est pas valide.</div>';
+    document.getElementById('f-tel').focus(); return;
+  }
+  if (debut>=fin) {
+    z.innerHTML='<div class="alert alert-error">La date de fin doit être postérieure à la date de début.</div>'; return;
+  }
+  if (!lignes.length) {
+    z.innerHTML='<div class="alert alert-error">Veuillez sélectionner au moins un matériel.</div>'; return;
+  }
+  // Vérifier doublons de matériel
+  const ids = lignes.map(l=>l.materiel_id);
+  if (new Set(ids).size !== ids.length) {
+    z.innerHTML='<div class="alert alert-error">Vous avez sélectionné le même matériel plusieurs fois. Ajustez la quantité sur une seule ligne.</div>'; return;
+  }
+  if (!regl) {
+    z.innerHTML='<div class="alert alert-error">Vous devez accepter le règlement d\'utilisation pour continuer.</div>'; return;
+  }
+  // Vérif dispo locale
+  for (const l of lignes) {
+    if (l.quantite_empruntee > l._dispo) {
+      z.innerHTML=`<div class="alert alert-error">Stock insuffisant pour <strong>${l.materiel_nom}</strong> : demandé ${l.quantite_empruntee}, disponible ${l._dispo}.</div>`; return;
+    }
+  }
+
+  const btn = document.getElementById('btn-submit');
+  btn.innerHTML='<span class="spinner"></span>Envoi en cours…'; btn.disabled=true;
+
+  const data = { debut, fin, prenom, nom, email, telephone:tel, motif, lignes: lignes.map(({materiel_id,materiel_nom,quantite_empruntee})=>({materiel_id,materiel_nom,quantite_empruntee})) };
+
+  try {
+    let result;
+    if (APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT") {
+      result = await api("addReservation", data);
+    } else {
+      result = { id:'F'+Date.now(), success:true };
+      const now = new Date().toISOString();
+      lignes.forEach((l,i)=>{
+        reservations.push({
+          id_fiche:result.id, id_ligne:result.id+'_L'+(i+1),
+          materiel_id:l.materiel_id, materiel_nom:l.materiel_nom,
+          quantite_empruntee:l.quantite_empruntee,
+          prenom, nom, email, telephone:tel, debut, fin, motif,
+          statut:'en attente', date_demande:now
+        });
+      });
+      localStorage.setItem('resa_materiel',JSON.stringify(reservations));
+    }
+
+    const recap = lignes.map(l=>`${l.materiel_nom} × ${l.quantite_empruntee}`).join(', ');
+    z.innerHTML=`<div class="alert alert-success">Réservation enregistrée ! Référence : <strong>${result.id}</strong><br><span style="font-size:13px;opacity:.85">${recap}</span></div>`;
+
+    // Reset formulaire
+    document.getElementById('lignes-container').innerHTML='';
+    ligneCount=0;
+    ['f-prenom','f-nom','f-email','f-tel','f-motif'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('f-reglement').checked=false;
+    initDates();
+    ajouterLigne();
+    majBoutonAjouter();
+    if (APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT") reservations=await api("getReservations");
+  } catch(e) {
+    z.innerHTML=`<div class="alert alert-error">${e.message.includes('insuffisant')||e.message.includes('CONFLIT')
+      ? '<strong>Stock insuffisant :</strong> '+e.message
+      : 'Erreur : '+e.message}</div>`;
+  }
+  btn.innerHTML='Envoyer la demande de réservation →'; btn.disabled=false;
+}
+
+// ============================================================
+//  CALENDRIER
+// ============================================================
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+function calNav(d){
+  calMonth+=d;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCal();
+}
+function renderCal(){
+  const now=new Date();
+  if(calYear===undefined){calYear=now.getFullYear();calMonth=now.getMonth();}
+  document.getElementById('cal-title').textContent=MOIS[calMonth]+' '+calYear;
+  const grid=document.getElementById('cal-grid');
+  grid.querySelectorAll('.cal-cell').forEach(c=>c.remove());
+  const first=new Date(calYear,calMonth,1);
+  let startDow=first.getDay(); if(startDow===0)startDow=7;
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const prevDays=new Date(calYear,calMonth,0).getDate();
+
+  // Helper : date YYYY-MM-DD → Date minuit locale
+  const toDay = s => { const d=new Date(s); d.setHours(0,0,0,0); return d; };
+  // Date d'un jour du mois affiché
+  const cellDate = d => { const dt=new Date(calYear,calMonth,d); dt.setHours(0,0,0,0); return dt; };
+
+  for(let i=1;i<startDow;i++){
+    const c=document.createElement('div');c.className='cal-cell other-month';
+    c.innerHTML=`<div class="cal-date">${prevDays-startDow+1+i}</div>`;grid.appendChild(c);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const c=document.createElement('div');
+    const isToday=(d===now.getDate()&&calMonth===now.getMonth()&&calYear===now.getFullYear());
+    c.className='cal-cell'+(isToday?' today':'');
+    c.innerHTML=`<div class="cal-date">${d}</div>`;
+    const thisDayStart=cellDate(d);
+    const thisDayEnd=new Date(thisDayStart); thisDayEnd.setHours(23,59,59,999);
+
+    reservations.filter(r=>{
+      if(!r.debut||!r.fin) return false;
+      const rDebut=toDay(r.debut);
+      const rFin=new Date(r.fin); rFin.setHours(23,59,59,999);
+      // La réservation touche ce jour si elle a débuté avant minuit de ce jour ET finit après minuit de ce jour
+      return rDebut<=thisDayEnd && rFin>=thisDayStart;
+    }).forEach(r=>{
+      const col=getColor(r.materiel_id);
+      const p=document.createElement('div');
+      p.className='resa-pill';p.style.background=col.bg;p.style.color=col.text;
+      const q=r.quantite_empruntee&&r.quantite_empruntee>1?` ×${r.quantite_empruntee}`:'';
+      const isFirst=toDay(r.debut).getTime()===thisDayStart.getTime();
+      // Afficher l'heure uniquement sur le premier jour
+      const prefix=isFirst?(r.debut||'').slice(11,16)+' ':'↩ ';
+      p.textContent=prefix+(r.materiel_nom||'')+q;
+      if(!isFirst){p.style.opacity='0.75';p.style.fontStyle='italic';}
+      c.appendChild(p);
+    });
+    grid.appendChild(c);
+  }
+  const total=startDow-1+daysInMonth,rem=total%7===0?0:7-(total%7);
+  for(let i=1;i<=rem;i++){
+    const c=document.createElement('div');c.className='cal-cell other-month';
+    c.innerHTML=`<div class="cal-date">${i}</div>`;grid.appendChild(c);
+  }
+  const leg=document.getElementById('legend');
+  leg.innerHTML='';
+  [...new Set(reservations.map(r=>r.materiel_nom||''))].filter(Boolean).forEach(nom=>{
+    const col=getColorByNom(nom);
+    leg.innerHTML+=`<div class="legend-item"><div class="legend-dot" style="background:${col.bg};border:1px solid ${col.text}40"></div><span>${nom}</span></div>`;
+  });
+  if(!reservations.length) leg.innerHTML='<span style="font-size:13px;color:var(--c-muted)">Aucune réservation à afficher.</span>';
+}
+
+// ============================================================
+//  ADMIN
+// ============================================================
+async function renderAdmin(){
+  if(!isAdmin)return;
+  try{
+    if(APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT"){
+      reservations=await api("getReservations");
+      materiels=await api("getMateriels");
+    }
+  }catch(e){}
+  const now=new Date().toISOString();
+  const fiches=groupByFiche(reservations);
+  const ficheList=Object.values(fiches);
+  const aVenir=ficheList.filter(f=>f.fin>now).length;
+  const users=[...new Set(reservations.map(r=>r.email))].length;
+  document.getElementById('stats').innerHTML=`
+    <div class="stat-card"><div class="stat-val">${ficheList.length}</div><div class="stat-label">Fiches totales</div></div>
+    <div class="stat-card"><div class="stat-val">${reservations.length}</div><div class="stat-label">Lignes matériels</div></div>
+    <div class="stat-card"><div class="stat-val">${aVenir}</div><div class="stat-label">Fiches à venir</div></div>
+    <div class="stat-card"><div class="stat-val">${users}</div><div class="stat-label">Utilisateurs</div></div>
+  `;
+  renderAdminFiches(fiches);
+  renderAdminUsers();
+  renderAdminMateriels();
+}
+
+function groupByFiche(rows) {
+  const fiches={};
+  rows.forEach(r=>{
+    const fid=r.id_fiche||r.id||'?';
+    if(!fiches[fid]) fiches[fid]={
+      id:fid, prenom:r.prenom, nom:r.nom, email:r.email, telephone:r.telephone,
+      debut:r.debut, fin:r.fin, motif:r.motif, statut:r.statut,
+      date_demande:r.date_demande, lignes:[]
+    };
+    fiches[fid].lignes.push(r);
+    // La fiche est annulée si toutes les lignes le sont
+    if(r.statut!=='annulée') fiches[fid].statut=r.statut||'en attente';
+  });
+  return fiches;
+}
+
+function renderAdminFiches(fiches){
+  const cont=document.getElementById('admin-fiches-content');
+  const now=new Date().toISOString();
+  const list=Object.values(fiches).sort((a,b)=>(a.debut||'').localeCompare(b.debut||''));
+  if(!list.length){cont.innerHTML='<div class="no-data">Aucune fiche.</div>';return;}
+  let html=`<table class="admin-table"><thead><tr>
+    <th>Réf.</th><th>Emprunteur</th><th>Contact</th>
+    <th>Début</th><th>Fin</th><th>Matériels</th><th>Statut</th><th>Action</th>
+  </tr></thead><tbody>`;
+  list.forEach(f=>{
+    const past=(f.fin||'')<now;
+    const statut=f.statut||'en attente';
+    const lignesHtml=f.lignes.map(l=>{
+      const col=getColor(l.materiel_id);
+      return `<span class="badge" style="background:${col.bg};color:${col.text};margin:1px 2px">${l.materiel_nom} ×${l.quantite_empruntee||1}</span>`;
+    }).join('');
+    html+=`<tr style="${past?'opacity:0.55':''}">
+      <td><span class="fiche-ref">${String(f.id).slice(0,12)}</span></td>
+      <td style="font-weight:500">${f.prenom||''} ${f.nom||''}</td>
+      <td style="font-size:12px;color:var(--c-muted)">${f.email||''}${f.telephone?'<br>'+f.telephone:''}</td>
+      <td style="white-space:nowrap;font-size:12px">${df(f.debut)}</td>
+      <td style="white-space:nowrap;font-size:12px">${df(f.fin)}</td>
+      <td style="max-width:220px">${lignesHtml}<div style="font-size:11px;color:var(--c-muted);margin-top:4px">${f.motif||''}</div></td>
+      <td><span class="status-badge status-${statut.replace(' ','')}">${statut}</span></td>
+      <td>${!past?`<button class="btn btn-sm btn-danger" onclick="annulerFiche('${f.id}')">Annuler</button>`:'—'}</td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  cont.innerHTML=html;
+}
+
+function renderAdminUsers(){
+  const cont=document.getElementById('admin-users-content');
+  const users={};
+  reservations.forEach(r=>{
+    if(!users[r.email]) users[r.email]={...r,count:0,fiches:new Set(),totalQte:0};
+    users[r.email].count++;
+    users[r.email].fiches.add(r.id_fiche);
+    users[r.email].totalQte+=(parseInt(r.quantite_empruntee)||1);
+  });
+  const list=Object.values(users);
+  if(!list.length){cont.innerHTML='<div class="no-data">Aucun utilisateur.</div>';return;}
+  let html=`<table class="admin-table"><thead><tr>
+    <th>Nom</th><th>Email</th><th>Téléphone</th><th>Fiches</th><th>Total emprunté</th>
+  </tr></thead><tbody>`;
+  list.forEach(u=>{
+    html+=`<tr>
+      <td>${u.prenom||''} ${u.nom||''}</td>
+      <td>${u.email||''}</td>
+      <td style="font-size:13px;color:var(--c-muted)">${u.telephone||'—'}</td>
+      <td><span class="badge" style="background:var(--c-accent-light);color:var(--c-accent)">${u.fiches.size}</span></td>
+      <td style="font-size:13px;color:var(--c-muted)">${u.totalQte} unité(s)</td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  cont.innerHTML=html;
+}
+
+function renderAdminMateriels(){
+  const cont=document.getElementById('admin-mat-content');
+  if(!materiels.length){cont.innerHTML='<div class="no-data">Aucun matériel.</div>';return;}
+  let html=`<table class="admin-table"><thead><tr>
+    <th>Nom</th><th>Description</th><th>Stock total</th><th>Fois réservé</th><th>Statut</th>
+  </tr></thead><tbody>`;
+  materiels.forEach(m=>{
+    const col=getColor(m.id);
+    const count=reservations.filter(r=>String(r.materiel_id)===String(m.id)).length;
+    html+=`<tr>
+      <td><span class="badge" style="background:${col.bg};color:${col.text}">${m.nom}</span></td>
+      <td style="font-size:13px;color:var(--c-muted)">${m.description||'—'}</td>
+      <td style="text-align:center;font-weight:500">${parseInt(m.quantite)||1}</td>
+      <td><span class="badge" style="background:var(--c-accent-light);color:var(--c-accent)">${count}</span></td>
+      <td><span class="status-badge" style="background:#EAF0EB;color:#2D5A3D">Actif</span></td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  cont.innerHTML=html;
+}
+
+async function annulerFiche(id){
+  if(!confirm('Annuler toute cette fiche (tous ses matériels) ?'))return;
+  try{
+    if(APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT"){
+      await api("cancelFiche",{id});
+      reservations=await api("getReservations");
+    } else {
+      reservations=reservations.map(r=>r.id_fiche===id?{...r,statut:'annulée'}:r);
+      localStorage.setItem('resa_materiel',JSON.stringify(reservations));
+    }
+    renderAdmin();
+  }catch(e){alert('Erreur : '+e.message);}
+}
+
+// ============================================================
+//  DÉMARRAGE
+// ============================================================
+init();
+</script>
+</body>
+</html>
