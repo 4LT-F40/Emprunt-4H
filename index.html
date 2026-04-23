@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Réservation de matériel</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'OldLondon';
+    src: url('OldLondon.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+</style>
 <style>
 :root {
   --c-bg:#F7F4EF; --c-surface:#FFFFFF; --c-text:#1A1714; --c-muted:#6B6560;
@@ -20,7 +27,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--c-bg);color:var(--c-text)
 /* TOP BAR */
 .top-bar{background:var(--c-text);color:#F7F4EF;padding:16px 32px;display:flex;align-items:center;justify-content:space-between}
 .top-bar-left{display:flex;align-items:baseline;gap:14px}
-.top-bar h1{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400}
+.top-bar h1{font-family:'OldLondon',serif;font-size:34px;font-weight:400}
 .subtitle{font-size:13px;opacity:.4;font-weight:300}
 .top-bar-right{display:flex;align-items:center;gap:10px}
 .admin-badge{display:none;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-sm);padding:6px 12px;font-size:13px;color:#F7F4EF}
@@ -42,7 +49,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--c-bg);color:var(--c-text)
 /* MAIN */
 .main{max-width:900px;margin:0 auto;padding:32px 24px}
 .panel{display:none} .panel.active{display:block}
-.section-title{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;margin-bottom:20px}
+.section-title{font-family:'OldLondon',serif;font-size:32px;font-weight:400;margin-bottom:20px}
 
 /* RULE BOX */
 .rule-box{background:var(--c-blue-light);border:1px solid #C5D5E8;border-left:3px solid var(--c-blue);border-radius:var(--radius);padding:18px 20px;margin-bottom:24px}
@@ -140,10 +147,13 @@ select{cursor:pointer} textarea{resize:vertical}
 .config-banner code{background:rgba(122,85,0,.1);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:12px}
 .field-error{font-size:12px;color:var(--c-danger);margin-top:4px;min-height:16px}
 input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !important}
+.dates-notice{font-size:13px;color:var(--c-muted);padding:12px 14px;background:var(--c-bg);border:1px dashed var(--c-border);border-radius:var(--radius-sm);margin-bottom:8px;text-align:center}
+.dates-notice.hidden{display:none}
+.materiels-section.locked .btn-add-ligne,.materiels-section.locked #lignes-container{pointer-events:none;opacity:.5}
 
 /* CALENDAR */
 .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.cal-month-title{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400}
+.cal-month-title{font-family:'OldLondon',serif;font-size:20px;font-weight:400}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-day-name{text-align:center;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--c-muted);padding:6px 2px}
 .cal-cell{min-height:72px;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:5px;background:var(--c-surface);font-size:11px;overflow:hidden}
@@ -159,7 +169,7 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
 /* ADMIN */
 .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
 .stat-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px;text-align:center}
-.stat-card .stat-val{font-family:'DM Serif Display',serif;font-size:30px;color:var(--c-accent)}
+.stat-card .stat-val{font-family:'OldLondon',serif;font-size:30px;color:var(--c-accent)}
 .stat-card .stat-label{font-size:12px;color:var(--c-muted);margin-top:2px}
 .admin-table{width:100%;border-collapse:collapse;font-size:13px}
 .admin-table th{text-align:left;padding:10px 12px;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted);border-bottom:1px solid var(--c-border)}
@@ -184,7 +194,7 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(26,23,20,.5);z-index:200;align-items:center;justify-content:center}
 .modal-bg.open{display:flex}
 .modal{background:var(--c-surface);border-radius:var(--radius);padding:28px;max-width:500px;width:92%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.modal h2{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin-bottom:12px}
+.modal h2{font-family:'OldLondon',serif;font-size:22px;font-weight:400;margin-bottom:12px}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
 .login-modal{max-width:360px}
 .login-icon{width:44px;height:44px;border-radius:50%;background:var(--c-bg);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
@@ -209,7 +219,7 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
 <div class="top-bar">
   <div class="top-bar-left">
     <h1>Réservation de matériel</h1>
-    <span class="subtitle">Gestion des emprunts</span>
+    <span class="subtitle">by 4HM</span>
   </div>
   <div class="top-bar-right">
     <div class="admin-badge" id="admin-badge">
@@ -233,33 +243,42 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
 
   <!-- RÉSERVATION -->
   <div id="tab-reservation" class="panel active">
-    <p class="section-title">Nouvelle demande d'emprunt</p>
+    <p class="section-title">Demande d'emprunt</p>
     <div id="msg-zone"></div>
 
+	<!-- Condition d'utilisation -->
     <div class="rule-box">
       <h3>Règlement d'utilisation — à lire avant de réserver</h3>
       <ol>
         <li>Tout emprunteur est personnellement responsable du matériel ou local mis à sa disposition.</li>
         <li>Le matériel doit être restitué propre, en bon état, à la date et à l'heure prévues.</li>
-        <li>Toute dégradation ou panne doit être signalée immédiatement au responsable.</li>
+        <li>Toute dégradation ou panne doit être signalée au responsable.</li>
         <li>L'utilisation est strictement limitée à l'usage déclaré lors de la réservation.</li>
         <li>Il est interdit de sous-louer ou de prêter le matériel à des tiers non autorisés.</li>
         <li>En cas de retard non signalé, la réservation peut être annulée et des pénalités appliquées.</li>
         <li>Le non-respect de ce règlement entraîne la suspension temporaire ou définitive du droit d'emprunt.</li>
         <li>Toute utilisation frauduleuse ou abusive sera signalée à la hiérarchie.</li>
       </ol>
+	  <!-- Rajouter un espace a cet ebdroit -->
+      <h3>Règlement d'utilisation spécifique aux locaux</h3>
+      <ol>
+        <li>Tout déplacement dans la zone hygiène se fait avec des habits propres (pas d'EPI ni de biaude).</li>
+        <li>Toute entrée dans la zone hygiène (salle d'assemblage) se fait après un lavage des mains.</li>
+        <li>Le nettaoyage des locaux se fait avec les raclettes, ne pas utiliser les serpillières.</li>
+        <li>Toutes cuisson se fait en extérieur.</li>
+      </ol>
     </div>
 
     <div class="card">
       <!-- Identité -->
       <div class="row">
-        <div class="field"><label>Prénom *</label><input type="text" id="f-prenom" placeholder="Marie" autocomplete="given-name"></div>
-        <div class="field"><label>Nom *</label><input type="text" id="f-nom" placeholder="Dupont" autocomplete="family-name"></div>
+        <div class="field"><label>Prénom *</label><input type="text" id="f-prenom" placeholder="Alfredo" autocomplete="given-name"></div>
+        <div class="field"><label>Nom *</label><input type="text" id="f-nom" placeholder="Linguini" autocomplete="family-name"></div>
       </div>
       <div class="row">
         <div class="field">
           <label>Email *</label>
-          <input type="email" id="f-email" placeholder="marie.dupont@exemple.fr" autocomplete="email" oninput="validerEmail()">
+          <input type="email" id="f-email" placeholder="alfredo.linguini@exemple.fr" autocomplete="email" oninput="validerEmail()">
           <div class="field-error" id="err-email"></div>
         </div>
         <div class="field">
@@ -269,7 +288,7 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
         </div>
       </div>
 
-      <!-- Dates -->
+      <!-- Dates en premier : nécessaires pour calculer la disponibilité -->
       <div class="row" style="margin-bottom:20px">
         <div class="field"><label>Date et heure de début *</label><input type="datetime-local" id="f-debut" onchange="onDatesChange()"></div>
         <div class="field"><label>Date et heure de fin *</label><input type="datetime-local" id="f-fin" onchange="onDatesChange()"></div>
@@ -280,11 +299,15 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
         <div class="materiels-header">
           <label>Matériels à emprunter *</label>
         </div>
-        <div id="lignes-container"></div>
-        <button class="btn-add-ligne" id="btn-ajouter-ligne" onclick="ajouterLigne()" type="button">
+        <div id="dates-required-notice" class="dates-notice">
+          Veuillez d'abord renseigner les dates de début et de fin pour voir les disponibilités.
+        </div>
+        <div id="lignes-container" style="display:none"></div>
+        <button class="btn-add-ligne" id="btn-ajouter-ligne" onclick="ajouterLigne()" type="button" style="display:none">
           <span class="plus">+</span> Ajouter un matériel
         </button>
       </div>
+
 
       <div class="field"><label>Motif / Projet *</label><textarea id="f-motif" rows="3" placeholder="Décrivez brièvement l'usage prévu…"></textarea></div>
       <div class="checkbox-row">
@@ -358,7 +381,7 @@ input.invalid{border-color:var(--c-danger) !important;background:#FDF0F0 !import
 // ============================================================
 //  ⚙️  CONFIGURATION
 // ============================================================
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-cEUOu0xd9ftUVeG1StNfX4G4pk4sVAT2FeUQkzrXGC-udXrJXb62_WfXsDqm27V9YA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLj4Er0Woo5iLFYfs5jditMA9DFyT7ndZ38VTQ6-4hU8_5X23vgPoaw6wdNLXvPq2Uog/exec";
 
 const COULEURS = [
   {bg:"#C5D9C9",text:"#2D5A3D"},{bg:"#BDD4E8",text:"#1A3A5C"},
@@ -401,7 +424,7 @@ async function init() {
     useFallback();
   }
   initDates();
-  ajouterLigne(); // première ligne par défaut
+  // Ne pas ajouter de ligne avant que les dates soient confirmées par l'utilisateur
 }
 
 function useFallback() {
@@ -416,7 +439,6 @@ function useFallback() {
     {id:"7",nom:"Ordinateur portable", quantite:"5"},
   ];
   initDates();
-  ajouterLigne();
 }
 
 function initDates() {
@@ -475,6 +497,11 @@ function rafraichirTousLesSelects() {
 }
 
 function ajouterLigne() {
+  // Bloquer si les dates ne sont pas encore valides
+  const debut = document.getElementById('f-debut').value;
+  const fin   = document.getElementById('f-fin').value;
+  if (!debut || !fin || debut >= fin) return;
+
   // Vérifier qu'il reste des matériels disponibles
   const dejaChoisis = getMaterielsDejaChoisis(null);
   const restants    = materiels.filter(m => !dejaChoisis.includes(String(m.id)));
@@ -525,10 +552,13 @@ function supprimerLigne(id) {
 
 // Affiche/masque le bouton "+ Ajouter" selon s'il reste des matériels libres.
 function majBoutonAjouter() {
+  const debut = document.getElementById('f-debut').value;
+  const fin   = document.getElementById('f-fin').value;
+  const datesOk = debut && fin && debut < fin;
   const dejaChoisis = getMaterielsDejaChoisis(null);
   const restants    = materiels.filter(m => !dejaChoisis.includes(String(m.id)));
   const btn = document.getElementById('btn-ajouter-ligne');
-  if (btn) btn.style.display = restants.length === 0 ? 'none' : 'flex';
+  if (btn) btn.style.display = (!datesOk || restants.length === 0) ? 'none' : 'flex';
 }
 
 async function onLigneMaterielChange(id) {
@@ -609,9 +639,36 @@ function majBoutonsLigne(id, dispo) {
 }
 
 async function onDatesChange() {
-  // Rafraîchir le stock de toutes les lignes actives
-  const cont  = document.getElementById('lignes-container');
-  const lignes = Array.from(cont.children);
+  const debut = document.getElementById('f-debut').value;
+  const fin   = document.getElementById('f-fin').value;
+  const notice   = document.getElementById('dates-required-notice');
+  const container= document.getElementById('lignes-container');
+  const btnAjout = document.getElementById('btn-ajouter-ligne');
+
+  const datesOk = debut && fin && debut < fin;
+
+  if (datesOk) {
+    // Révéler la section matériels
+    notice.classList.add('hidden');
+    container.style.display = '';
+    // Le bouton ajouter est géré par majBoutonAjouter()
+    majBoutonAjouter();
+  } else {
+    // Masquer la section matériels tant que les dates sont incomplètes/invalides
+    notice.classList.remove('hidden');
+    container.style.display = 'none';
+    btnAjout.style.display  = 'none';
+    // Vider les lignes existantes pour forcer une nouvelle sélection avec les bonnes dates
+    container.innerHTML = '';
+    ligneCount = 0;
+    return;
+  }
+
+  // Si des lignes sont déjà saisies, recalculer leur disponibilité
+  const lignes = Array.from(container.children);
+  // Si aucune ligne, en ajouter une automatiquement
+  if (lignes.length === 0) { ajouterLigne(); return; }
+
   for (const ligne of lignes) {
     const idLigne = parseInt(ligne.id.replace('ligne-',''));
     const sel     = ligne.querySelector('select');
@@ -821,12 +878,17 @@ async function soumettre() {
 
     // Reset formulaire
     document.getElementById('lignes-container').innerHTML='';
+    document.getElementById('lignes-container').style.display='none';
+    document.getElementById('dates-required-notice').classList.remove('hidden');
+    document.getElementById('btn-ajouter-ligne').style.display='none';
     ligneCount=0;
     ['f-prenom','f-nom','f-email','f-tel','f-motif'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('f-email').classList.remove('invalid');
+    document.getElementById('f-tel').classList.remove('invalid');
+    document.getElementById('err-email').textContent='';
+    document.getElementById('err-tel').textContent='';
     document.getElementById('f-reglement').checked=false;
     initDates();
-    ajouterLigne();
-    majBoutonAjouter();
     if (APPS_SCRIPT_URL!=="VOTRE_URL_APPS_SCRIPT") reservations=await api("getReservations");
   } catch(e) {
     z.innerHTML=`<div class="alert alert-error">${e.message.includes('insuffisant')||e.message.includes('CONFLIT')
